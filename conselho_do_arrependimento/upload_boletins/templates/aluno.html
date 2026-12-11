@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ aluno.nome }}{% endblock %}
+
+{% block conteudo %}
+<h1>{{ aluno.nome }}</h1>
+<p>{{ aluno.turma }}</p>
+
+<table class="boletim">
+    <thead>
+        <tr>
+            <th>Matéria</th>
+            <th>Etapa 1</th>
+            <th>Etapa 2</th>
+            <th>Etapa 3</th>
+            <th>Etapa 4</th>
+            <th>Etapa Final</th>
+            <th>Média</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for linha in linhas %}
+        <tr>
+            <td class="materia">{{ linha.materia }}</td>
+            {% for celula in linha.etapas %}
+            <td>{% if celula.valor is not None %}{{ celula.valor|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+            {% endfor %}
+            <td>{% if linha.final.valor is not None %}{{ linha.final.valor|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+            <td class="media">{% if linha.media is not None %}{{ linha.media|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">Nenhuma nota lançada para este aluno.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><a href="{% url 'turmas' %}">voltar</a></p>
+
+<style>
+    .boletim {
+        border-collapse: collapse;
+        width: 100%;
+    }
+
+    .boletim th,
+    .boletim td {
+        border: 1px solid #ccc;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .boletim th {
+        background: #f2f2f2;
+    }
+
+    .boletim .materia {
+        text-align: left;
+    }
+
+    .boletim .media {
+        font-weight: bold;
+    }
+
+    .vazio {
+        color: #aaa;
+    }
+</style>
+{% endblock %}

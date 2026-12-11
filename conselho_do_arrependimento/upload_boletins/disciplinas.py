@@ -1,0 +1,18 @@
+NOMES_DISCIPLINAS = {
+    "INT.3899": "Desenho Assistido por Computador",
+    "INT.3900": "Materiais de Construção",
+    "INT.3901": "Desenho Arquitetônico I",
+    "INT.3902": "Informática",
+    "INT.3903": "Física",
+    "INT.3904": "Química",
+    "INT.3905": "Educação Física",
+    "INT.3906": "Filosofia",
+    "INT.3907": "Sociologia",
+    "INT.3908": "Artes",
+    "INT.3909": "Educação Física",
+    "INT.3910": "Matemática",
+    "INT.3911": "Língua Inglesa",
+    "INT.3912": "Geografia",
+    "INT.3913": "História",
+    "INT.3914": "Língua Portuguesa",
+}

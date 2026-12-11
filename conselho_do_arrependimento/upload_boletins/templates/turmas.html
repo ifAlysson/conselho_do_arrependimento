@@ -4,4 +4,44 @@
 
 {% block conteudo %}
 <h1>Turmas</h1>
+
+{% for turma in turmas %}
+<section class="turma">
+    <h2 class="titulo-turma" data-alvo="alunos-{{ turma.pk }}">
+        {{ turma }}
+    </h2>
+
+    <div id="alunos-{{ turma.pk }}" class="alunos" hidden>
+        <ul>
+            {% for aluno in turma.alunos.all %}
+            <li><a href="{% url 'aluno' aluno.pk %}">{{ aluno.nome }}</a></li>
+            {% empty %}
+            <li>Nenhum aluno nesta turma.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+{% empty %}
+<p>Nenhuma turma cadastrada ainda.</p>
+{% endfor %}
+
+<style>
+    .titulo-turma {
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .titulo-turma:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<script>
+document.querySelectorAll(".titulo-turma").forEach(function (titulo) {
+    titulo.addEventListener("click", function () {
+        var alvo = document.getElementById(titulo.dataset.alvo);
+        alvo.hidden = !alvo.hidden;
+    });
+});
+</script>
 {% endblock %}

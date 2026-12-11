@@ -6,25 +6,42 @@
     <title>{% block titulo %}{% endblock %}</title>
 
     <style>
+        body {
+            margin: 0;
+        }
+        #layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
         #barra_lateral {
             background-color: bisque;
+            width: 200px;
+            flex-shrink: 0;
+            padding: 16px;
             position: sticky;
             top: 0;
             height: 100vh;
-            width: 15%;
+            overflow-y: auto;
+        }
+        #conteudo {
+            flex: 1;
+            padding: 24px;
+            min-width: 0;
         }
     </style>
 
 </head>
 <body>
-    <aside id="barra_lateral">
-        <a href="{% url 'upload' %}">cadastrar boletins</a> <br>
-        <a href="{% url 'turmas' %}">visualizar turmas</a>
-    </aside>
-    <main>
-    {% block conteudo %}
-    teste
-    {% endblock %}
-    </main>
+    <div id="layout">
+        <aside id="barra_lateral">
+            <a href="{% url 'upload' %}">cadastrar boletins</a>
+            <a href="{% url 'turmas' %}">visualizar turmas</a>
+        </aside>
+
+        <main id="conteudo">
+            {% block conteudo %}{% endblock %}
+        </main>
+    </div>
 </body>
 </html>

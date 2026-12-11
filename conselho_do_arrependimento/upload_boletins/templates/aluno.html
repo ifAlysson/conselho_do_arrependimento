@@ -4,7 +4,7 @@
 
 {% block conteudo %}
 <h1><a href="{% url 'turmas' %}">&lt-</a> {{ aluno.nome }}</h1>
-<p>{{ aluno.turma }}</p>
+<p><b>{{ aluno.turma }}</b> - <!--Média: {{ media_ano_letivo }}- Faltas: {{ total_faltas_ano_letivo }}--> </p>
 
 <table class="boletim">
     <thead>
@@ -14,7 +14,7 @@
             <th colspan="2">Etapa 2</th>
             <th colspan="2">Etapa 3</th>
             <th colspan="2">Etapa 4</th>
-            <th colspan="2">Etapa Final</th>
+            <th rowspan="2">Etapa Final</th>
             <th rowspan="2">Média</th>
             <th rowspan="2">Faltas</th>
         </tr>
@@ -23,7 +23,6 @@
             <th>N</th><th>F</th>
             <th>N</th><th>F</th>
             <th>N</th><th>F</th>
-            <th>Nota</th><th>Faltas</th>
         </tr>
     </thead>
 
@@ -32,12 +31,11 @@
         <tr>
             <td class="materia">{{ linha.materia }}</td>
             {% for celula in linha.etapas %}
-            <td>{% if celula.valor is not None %}{{ celula.valor|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+            <td>{% if celula.valor is not None %}{{ celula.valor|floatformat:2 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
             <td class="faltas">{% if celula.faltas is not None %}{{ celula.faltas }}{% else %}<span class="vazio">—</span>{% endif %}</td>
             {% endfor %}
-            <td>{% if linha.final.valor is not None %}{{ linha.final.valor|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
-            <td class="faltas">{% if linha.final.faltas is not None %}{{ linha.final.faltas }}{% else %}<span class="vazio">—</span>{% endif %}</td>
-            <td class="media">{% if linha.media is not None %}{{ linha.media|floatformat:1 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+            <td>{% if linha.final.valor is not None %}{{ linha.final.valor|floatformat:2 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
+            <td class="media">{% if linha.media is not None %}{{ linha.media|floatformat:2 }}{% else %}<span class="vazio">—</span>{% endif %}</td>
             <td class="faltas">{{ linha.total_faltas }}</td>
         </tr>
         {% empty %}

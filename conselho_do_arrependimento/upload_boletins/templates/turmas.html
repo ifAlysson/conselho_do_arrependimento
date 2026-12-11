@@ -7,9 +7,13 @@
 
 {% for turma in turmas %}
 <section class="turma">
+    <p>
     <h2 class="titulo-turma" data-alvo="alunos-{{ turma.pk }}">
         {{ turma }}
+        <a href="{% url 'deletar_turma' id=turma.id %}" onsubmit="return confirm('Excluir a turma e todos os alunos dela?')">&#128465;</a>
     </h2>
+    
+    </p>
 
     <div id="alunos-{{ turma.pk }}" class="alunos" hidden>
         <ul>

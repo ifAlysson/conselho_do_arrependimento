@@ -1,5 +1,5 @@
 from django.db import transaction
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, render, redirect
 from decimal import Decimal, ROUND_HALF_UP
 from .models import Aluno, Disciplina, Nota, Turma
 from .parser import ErroPlanilha, ler_planilha
@@ -69,6 +69,8 @@ def aluno(request, pk):
     "INT.3913": "História",
     "INT.3914": "Língua Portuguesa",
 }
+    media_ano_letivo = []
+    total_faltas_ano_letivo = 0
 
     
     aluno = get_object_or_404(Aluno.objects.select_related("turma"), pk=pk)
@@ -90,7 +92,7 @@ def aluno(request, pk):
         media = None
         if valores:
             media = (sum(valores) / len(valores)).quantize(
-                Decimal("0.1"), rounding=ROUND_HALF_UP
+                Decimal("0.2"), rounding=ROUND_HALF_UP
             )
 
         linhas.append({
@@ -101,7 +103,20 @@ def aluno(request, pk):
             "total_faltas": sum((n.faltas or 0) for n in celulas.values()),
         })
 
+        media_ano_letivo.append(linhas[len(linhas) - 1]["media"])
+        total_faltas_ano_letivo += linhas[len(linhas) - 1]["total_faltas"]
+    
+    #media_ano_letivo = sum(media_ano_letivo) / len(media_ano_letivo)
+ 
     return render(request, "aluno.html", {
         "aluno": aluno,
         "linhas": linhas,
+        "media_ano_letivo": media_ano_letivo,
+        "total_faltas_ano_letivo": total_faltas_ano_letivo
     })
+
+
+def deletar_turma(request, id):
+    turma = get_object_or_404(Turma, id=id)
+    turma.delete()
+    return redirect('turmas')

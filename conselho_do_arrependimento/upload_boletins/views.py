@@ -98,6 +98,7 @@ def aluno(request, pk):
             "etapas": [celulas.get(c) for c in ETAPAS],
             "final": celulas.get("PF"),
             "media": media,
+            "total_faltas": sum((n.faltas or 0) for n in celulas.values()),
         })
 
     return render(request, "aluno.html", {
